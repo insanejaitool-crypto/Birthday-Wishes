@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Gift for You, Sneha ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:Georgia,serif;background:linear-gradient(135deg,#ff5f9e,#ffc0cb,#ff9a9e);display:flex;align-items:center;justify-content:center;padding:25px;overflow-x:hidden}
+.heart{position:fixed;bottom:-40px;animation:float 7s linear infinite;pointer-events:none;z-index:1}
+@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}20%{opacity:1}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.container{max-width:540px;width:100%;background:rgba(255,255,255,.95);padding:38px 25px;border-radius:25px;text-align:center;box-shadow:0 15px 45px rgba(160,20,80,.3);position:relative;z-index:2}
+.emoji{font-size:60px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+h1{color:#e91e63;font-size:32px;margin:15px 0}
+h2{color:#d63384;margin:15px 0}
+p{color:#79505f;line-height:1.8}
+button{background:linear-gradient(45deg,#ff4081,#ff80ab);border:none;color:white;padding:14px 25px;border-radius:30px;font-size:16px;cursor:pointer;margin-top:25px;box-shadow:0 5px 15px #ffc0cb}
+button:hover{transform:scale(1.06)}
+#letter{display:none;background:#fff0f5;border:2px dashed #ff80ab;padding:22px;margin-top:25px;border-radius:18px;text-align:left;line-height:1.9;color:#704052;animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.signature{text-align:right;color:#e91e63;font-style:italic;margin-top:20px}
+.footer{color:#d63384;margin-top:25px;font-size:14px}
+#musicBtn{position:fixed;bottom:15px;right:15px;z-index:10;margin:0;padding:12px 18px}
+</style>
+</head>
+<body>
+<audio id="music" loop>
+  <!-- Add your own licensed audio file named romantic.mp3 beside this HTML file. -->
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+<div class="container">
+  <div class="emoji">🎂💖</div>
+  <h1>Happy Birthday Jaanu! ❤️</h1>
+  <h2>My Beautiful Baby Sneha 🥰</h2>
+  <p>Today is the most special day because my favourite person came into this world.<br><br>Meri jaan, I have a little surprise for you! 💌</p>
+  <button id="openBtn" onclick="openLetter()">💌 Open Your Love Letter</button>
+  <div id="letter">
+    <h2 style="text-align:center">To My Forever Love ❤️</h2>
+    Jaanuuu, meri pyaari baby! 🥺❤️<br><br>
+    Happiest Birthday meri jaan! 🎂💋<br><br>
+    Baby, I just want you to know how much you mean to me. You are not just my girlfriend, you are my happiness, my favourite person, my cutest headache and my biggest blessing. ❤️<br><br>
+    Teri smile meri favourite hai, teri awaaz sunke mera mood automatically achha ho jaata hai, aur tera saath meri life ka sabse beautiful feeling hai.<br><br>
+    Jaan, I wish I could hug you tightly right now and tell you how lucky I am to have you. I may not be perfect, but I promise to keep loving you, caring for you and making you smile.<br><br>
+    May your life always be filled with happiness, success, endless smiles and beautiful memories. May all your dreams come true, baby.<br><br>
+    Aur haan meri jaan, kabhi ye mat sochna ki tum mere liye kitni special ho. Tum meri life ka woh beautiful part ho jise main kabhi khona nahi chahta. 🥹❤️<br><br>
+    <strong>I LOVE YOU SO MUCH, MY JAANU! 💋❤️</strong><br><br>
+    Happy Birthday once again, my princess! 👑
+    <div class="signature">Forever Yours,<br>Your Loving Boyfriend ❤️</div>
+  </div>
+  <div class="footer">Made with endless love for my Baby Sneha 💗</div>
+</div>
+<button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+<script>
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+function toggleMusic(){
+  if(music.paused){
+    music.play().then(()=>musicBtn.textContent="⏸ Pause Music")
+      .catch(()=>musicBtn.textContent="🎵 Add romantic.mp3");
+  }else{
+    music.pause();
+    musicBtn.textContent="🎵 Play Music";
+  }
+}
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+  document.getElementById("openBtn").style.display="none";
+  music.play().then(()=>musicBtn.textContent="⏸ Pause Music")
+    .catch(()=>musicBtn.textContent="🎵 Play Music");
+}
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.textContent=["❤️","💕","💗","💖","💘","🥰"][Math.floor(Math.random()*6)];
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  heart.style.animationDuration=(4+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),9000);
+}
+setInterval(createHeart,450);
+</script>
+</body>
+</html>
